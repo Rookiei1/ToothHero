@@ -53,6 +53,31 @@ enum AnimalSpecies: String, CaseIterable, Identifiable, Codable {
         case .panda: return Color(red: 0.20, green: 0.56, blue: 0.78)
         }
     }
+
+    /// Bundled 3D clay storybook portrait asset name when available in Assets.xcassets.
+    var portraitAssetName: String? {
+        switch self {
+        case .dino: return "animal_dino"
+        case .bear: return "animal_bear"
+        case .bunny: return "animal_bunny"
+        case .croc: return "animal_croc"
+        case .hippo, .fox, .cat, .panda: return nil
+        }
+    }
+
+    /// Soft storybook studio backdrop tint matching the 3D clay portrait palette.
+    var studioBackdropColor: Color {
+        switch self {
+        case .dino: return Color(red: 0.76, green: 0.94, blue: 0.88)
+        case .bear: return Color(red: 0.98, green: 0.85, blue: 0.74)
+        case .bunny: return Color(red: 0.98, green: 0.82, blue: 0.87)
+        case .croc: return Color(red: 0.76, green: 0.93, blue: 0.90)
+        case .hippo: return Color(red: 0.86, green: 0.84, blue: 0.98)
+        case .fox: return Color(red: 0.99, green: 0.86, blue: 0.76)
+        case .cat: return Color(red: 0.99, green: 0.91, blue: 0.78)
+        case .panda: return Color(red: 0.82, green: 0.94, blue: 0.96)
+        }
+    }
 }
 
 enum PatientMood: Equatable {

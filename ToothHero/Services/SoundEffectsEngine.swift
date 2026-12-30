@@ -18,6 +18,8 @@ final class SoundEffectsEngine {
 
     private let lightHaptic = UIImpactFeedbackGenerator(style: .light)
     private let mediumHaptic = UIImpactFeedbackGenerator(style: .medium)
+    private let softHaptic = UIImpactFeedbackGenerator(style: .soft)
+    private let rigidHaptic = UIImpactFeedbackGenerator(style: .rigid)
     private let notificationHaptic = UINotificationFeedbackGenerator()
 
     private init() {
@@ -25,6 +27,10 @@ final class SoundEffectsEngine {
         engine.attach(player)
         engine.connect(player, to: engine.mainMixerNode, format: format)
         engine.mainMixerNode.outputVolume = 0.45
+        lightHaptic.prepare()
+        mediumHaptic.prepare()
+        softHaptic.prepare()
+        notificationHaptic.prepare()
     }
 
     private func ensureStarted() {
@@ -98,6 +104,28 @@ final class SoundEffectsEngine {
         guard canTrigger("victory", cooldown: 0.8) else { return }
         notificationHaptic.notificationOccurred(.success)
         playChord(frequencies: [523.25, 659.25, 783.99, 1046.5], duration: 0.55, volume: 0.28)
+    }
+
+    func playWiggleTick(progress: Double) {
+        guard canTrigger("wiggle", cooldown: 0.13) else { return }
+        let intensity = CGFloat(min(1.0, max(0.35, 0.35 + progress * 0.6)))
+        rigidHaptic.impactOccurred(intensity: intensity)
+        let baseFreq = 390 + progress * 240
+        playTone(startFreq: baseFreq, endFreq: baseFreq + 110, duration: 0.07, volume: 0.18, wave: .sine)
+    }
+
+    func playCuringPulse(charge: Double) {
+        guard canTrigger("curingPulse", cooldown: 0.14) else { return }
+        let intensity = CGFloat(min(0.95, 0.28 + charge * 0.62))
+        softHaptic.impactOccurred(intensity: intensity)
+        let freq = 660 + charge * 420
+        playTone(startFreq: freq, endFreq: freq + 55, duration: 0.07, volume: 0.12, wave: .sine)
+    }
+
+    func playWaterSpray() {
+        guard canTrigger("spray", cooldown: 0.13) else { return }
+        softHaptic.impactOccurred(intensity: 0.42)
+        playTone(startFreq: 740, endFreq: 980, duration: 0.08, volume: 0.16, wave: .softNoise)
     }
 
     private enum WaveShape {

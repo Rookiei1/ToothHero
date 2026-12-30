@@ -41,6 +41,8 @@ final class ClinicSessionEngine: ObservableObject {
     @Published var mistakeCount: Int = 0
     @Published var curingCharge: Double = 0.0
     @Published var highlightToothID: String? = nil
+    @Published var lastCureFlashAt: TimeInterval = 0
+    @Published var lastCureFlashPoint: CGPoint? = nil
 
     private var initialWorkUnits: Double = 1.0
     private var moodResetTask: Task<Void, Never>?
@@ -249,8 +251,8 @@ final class ClinicSessionEngine: ObservableObject {
                 } else {
                     tooth.gingivitis = max(0, tooth.gingivitis - step * 1.8)
                     didUsefulWork = true
-                    spawnParticles(at: point, count: 3, kind: .waterMist)
-                    SoundEffectsEngine.shared.playSparkle()
+                    spawnParticles(at: point, count: 4, kind: .waterMist)
+                    SoundEffectsEngine.shared.playWaterSpray()
                     setMood(.sparkling)
                 }
             }
@@ -276,14 +278,14 @@ final class ClinicSessionEngine: ObservableObject {
                 } else {
                     tooth.wiggleProgress = min(1.0, tooth.wiggleProgress + step * 1.35)
                     didUsefulWork = true
-                    SoundEffectsEngine.shared.playBubble()
+                    SoundEffectsEngine.shared.playWiggleTick(progress: tooth.wiggleProgress)
                     setMood(.curious)
                     if tooth.wiggleProgress >= 1.0 {
                         tooth.isExtracted = true
                         tooth.foodDebris = 0
                         tooth.plaque = 0
                         tooth.sparkleTimestamp = Date().timeIntervalSinceReferenceDate
-                        spawnParticles(at: point, count: 10, kind: .sparkle)
+                        spawnParticles(at: point, count: 14, kind: .sparkle)
                         SoundEffectsEngine.shared.playCuringDing()
                         assistantTipKey = "tip.permanent_peeking"
                         setMood(.sparkling)
@@ -338,12 +340,16 @@ final class ClinicSessionEngine: ObservableObject {
                 curingCharge = min(1.0, curingCharge + step * 1.45)
                 didUsefulWork = true
                 spawnParticles(at: point, count: 3, kind: .blueGlow)
+                SoundEffectsEngine.shared.playCuringPulse(charge: curingCharge)
                 if curingCharge >= 1.0 {
                     if canCureFilling { tooth.fillingCured = true }
                     if canCureSealant { tooth.sealantCured = true }
                     curingCharge = 0
-                    tooth.sparkleTimestamp = Date().timeIntervalSinceReferenceDate
-                    spawnParticles(at: point, count: 12, kind: .sparkle)
+                    let now = Date().timeIntervalSinceReferenceDate
+                    tooth.sparkleTimestamp = now
+                    lastCureFlashAt = now
+                    lastCureFlashPoint = point
+                    spawnParticles(at: point, count: 16, kind: .sparkle)
                     SoundEffectsEngine.shared.playCuringDing()
                     setMood(.sparkling)
                 }
