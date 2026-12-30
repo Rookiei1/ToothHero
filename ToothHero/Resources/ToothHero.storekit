@@ -1,0 +1,36 @@
+{
+  "identifier" : "E4C9A10B",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : true,
+      "internalID" : "THPRO001",
+      "localizations" : [
+        {
+          "description" : "Unlock all 8 scientific animal dental cases, 12 kid-safe dental tools, and all badges.",
+          "displayName" : "Full Animal Clinic",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "一次性买断解锁全部 8 位小动物科学口腔病例、12 种儿童牙科工具与全部护牙勋章。",
+          "displayName" : "解锁全部动物病例",
+          "locale" : "zh_CN"
+        }
+      ],
+      "productID" : "com.rookiei1.toothhero.pro",
+      "referenceName" : "ToothHero Full Clinic",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA"
+  },
+  "subscriptionGroups" : [],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

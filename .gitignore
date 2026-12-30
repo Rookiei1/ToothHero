@@ -1,0 +1,16 @@
+build/
+*.xcodeproj/
+DerivedData/
+.DS_Store
+__pycache__/
+*.pyc
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+*.pem
+.env
